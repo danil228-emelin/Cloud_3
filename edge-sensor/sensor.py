@@ -14,7 +14,7 @@ def on_connect(client, userdata, flags, rc):
     else:
         print(f"❌ Failed to connect, return code {rc}")
 
-client = mqtt.Client(CLIENT_ID)
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, "client-id")
 client.on_connect = on_connect
 client.connect(BROKER, PORT, 60)
 

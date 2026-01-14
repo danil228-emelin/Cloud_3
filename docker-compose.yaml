@@ -1,0 +1,53 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  mosquitto-cloud:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto-cloud
+    networks:
+      - factory-net
+    ports:
+      - "1883:1883"
+    # ❌ VOLUME УДАЛЁН
+    restart: unless-stopped
+
+  edge-sensor:
+    build:
+      context: ./edge-sensor
+    container_name: edge-sensor
+    networks:
+      - factory-net
+    depends_on:
+      - mosquitto-cloud
+    restart: unless-stopped
+
+  fog-node:
+    build:
+      context: ./fog-node        # Теперь собираем из Dockerfile
+    container_name: fog-node
+    networks:
+      - factory-net
+    ports:
+      - "1880:1880"
+    # ❌ VOLUME УДАЛЁН
+    depends_on:
+      - mosquitto-cloud
+    restart: unless-stopped
+
+  cloud-dashboard:
+    build:
+      context: ./cloud-dashboard
+    container_name: cloud-dashboard
+    networks:
+      - factory-net
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mosquitto-cloud
+    restart: unless-stopped
+
+networks:
+  factory-net:
+    name: factory-net
+    driver: bridge
