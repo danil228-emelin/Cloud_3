@@ -1,15 +1,14 @@
-# docker-compose.yml
 version: '3.8'
 
 services:
   mosquitto-cloud:
-    image: eclipse-mosquitto:2
+    build:
+      context: ./mosquitto
     container_name: mosquitto-cloud
     networks:
       - factory-net
     ports:
       - "1883:1883"
-    # ❌ VOLUME УДАЛЁН
     restart: unless-stopped
 
   edge-sensor:
@@ -24,13 +23,12 @@ services:
 
   fog-node:
     build:
-      context: ./fog-node        # Теперь собираем из Dockerfile
+      context: ./fog-node
     container_name: fog-node
     networks:
       - factory-net
     ports:
       - "1880:1880"
-    # ❌ VOLUME УДАЛЁН
     depends_on:
       - mosquitto-cloud
     restart: unless-stopped

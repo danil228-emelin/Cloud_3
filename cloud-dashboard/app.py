@@ -33,7 +33,7 @@ def on_message(client, userdata, msg):
         print(f"⚠️ Error parsing message: {e}")
 
 # Инициализация MQTT клиента
-mqtt_client = mqtt.Client("cloud-dashboard")
+mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, "cloud-dashboard")
 mqtt_client.on_connect = on_connect
 mqtt_client.on_message = on_message
 mqtt_client.connect("mosquitto-cloud", 1883, 60)

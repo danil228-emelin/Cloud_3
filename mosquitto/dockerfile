@@ -1,0 +1,7 @@
+# mosquitto/Dockerfile
+FROM eclipse-mosquitto:2
+
+# Копируем конфиг внутрь образа
+COPY mosquitto.conf /mosquitto/config/mosquitto.conf
+
+# Права уже корректны — файл внутри образа
